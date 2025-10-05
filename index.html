@@ -1,400 +1,338 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
+<meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Abhitech Energycon Limited</title>
 <style>
-:root {
+/* ------------------ Tweakable settings (change these) ------------------
+ Recommended ranges:
+  --page-max-width: 1000px - 1400px
+  --card-min: 220px - 320px   (affects when grid wraps)
+  --card-max-width: 320px - 420px
+  --card-max-height: 220px - 320px
+  --card-image-height: 100px - 140px
+  --gap: 0.8rem - 1.6rem
+ Adjust these values to increase/decrease overall card size.
+-------------------------------------------------------------------------*/
+:root{
+  --page-max-width: 1280px;
+
+  /* Card sizing */
+  --card-min: 260px;         /* min column width - higher = fewer columns */
+  --card-max-width: 360px;   /* cap each card width */
+  --card-max-height: 280px;  /* cap card height (content overflows will wrap) */
+  --card-image-height: 120px;/* image height inside card */
+
+  /* Spacing */
+  --gap: 1.1rem;
+
+  /* Colors */
   --brand-blue: #02008a;
   --brand-accent: #00e0ff;
   --text-dark: #111;
   --text-light: #fff;
-  --section-bg-light: #f9f9f9;
-  --card-shadow: rgba(0,0,0,0.1);
 }
 
-/* Default (Light theme) */
+/* ------------------ Basic safety & layout ------------------ */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; overflow-x: hidden; }
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  margin: 0;
-  background: white;
+  background: #ffffff;
   color: var(--text-dark);
-  scroll-behavior: smooth;
-  transition: background 0.3s, color 0.3s;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: auto;
 }
 
+/* ------------------ Header ------------------ */
 header {
   background: var(--brand-blue);
-  padding: 0.6rem 2rem;
+  padding: clamp(.6rem, 2vw, 1rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: var(--text-light);
-  font-weight: 600;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.2);
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+  z-index: 2;
+  width: 100%;
 }
 
 .logo-container {
-  display: flex; align-items: center; gap: 0.6rem;
-}
-.logo-container img { height: 45px; width: auto; }
-.logo-container span {
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-nav ul {
-  list-style: none;
   display: flex;
-  gap: 1.3rem;
-  margin: 0;
-  padding: 0;
-}
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s;
-}
-nav a:hover { color: var(--brand-accent); }
-
-/* Theme toggle emoji */
-.theme-toggle-emoji {
-  font-size: 1.6rem;
-  cursor: pointer;
-  margin-left: 18px;
-  user-select: none;
-  position: relative;
-  color: var(--brand-accent);
-  transition: transform 0.3s;
-}
-.theme-toggle-emoji:hover {
-  transform: scale(1.3);
-}
-/* Tooltip */
-.theme-toggle-emoji:hover::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: -28px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--brand-blue);
-  color: white;
-  padding: 3px 8px;
-  font-size: 0.75rem;
-  border-radius: 5px;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 20;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
 }
 
-/* Hamburger */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  cursor: pointer;
-  gap: 4px;
+.logo-container img {
+  height: 46px;
+  width: auto;
+  display: block;
+  animation: logoBounce 1.2s ease-out;
 }
-.hamburger div {
-  width: 25px;
-  height: 3px;
-  background: white;
-}
-
-main {
-  width: 95%;
-  max-width: 1400px;
-  margin: 3rem auto;
-  position: relative;
+@keyframes logoBounce {
+  0% { transform: scale(0.6); opacity: 0; }
+  50% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
 }
 
-.hero-logo {
-  text-align: center;
-  margin: 2rem 0 4rem 0;
-}
-.hero-logo img {
-  width: 180px;
-  max-width: 80%;
-  filter: drop-shadow(0 6px 16px rgba(2,0,138,0.3));
-}
 .typing-text {
-  margin-top: 1rem;
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--brand-blue);
-  height: 2rem;
-  overflow: hidden;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #02008a;
   white-space: nowrap;
-  border-right: 2px solid var(--brand-blue);
-  display: inline-block;
+  overflow: hidden;
+  border-right: 2px solid var(--brand-accent);
   animation: blinkCursor 0.8s infinite;
+  margin-left: 0.6rem;
 }
 @keyframes blinkCursor {
-  0%,49% { border-color: var(--brand-blue); }
+  0%,49% { border-color: var(--brand-accent); }
   50%,100% { border-color: transparent; }
 }
 
-section {
-  margin-bottom: 4rem;
-  padding: 2rem;
-  border-radius: 1rem;
-  background: var(--section-bg-light);
-  box-shadow: 0 6px 18px var(--card-shadow);
-  transition: background 0.3s, color 0.3s;
+/* ------------------ Main ------------------ */
+main {
+  flex-grow: 1;
+  max-width: var(--page-max-width);
+  margin: 1.6rem auto;
+  padding: 0 1rem;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
 }
 
-section h2 {
-  font-size: 1.6rem;
-  font-weight: 700;
+/* Section heading */
+#services h2 {
+  margin-bottom: 0.9rem;
   color: var(--brand-blue);
-  margin-bottom: 1rem;
-  border-bottom: 2px solid var(--brand-accent);
-  display: inline-block;
-  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--brand-blue);
+  padding-bottom: 0.5rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-section p {
-  line-height: 1.6;
-  color: #444;
-}
-
-.carousel-wrapper {
-  overflow: hidden;
-}
-
+/* ------------------ Cards grid ------------------ */
 .cards-container {
-  display: flex;
-  gap: 1.5rem;
-  animation: scrollCards 30s linear infinite;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+  gap: var(--gap);
+  padding: 0.6rem 0;
+  width: 100%;
+  align-items: stretch;
+  margin: 0;
 }
 
-@keyframes scrollCards {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-5 * (250px + 1.5rem))); }
-}
-
+/* Card */
 .card {
   background: var(--brand-blue);
-  border-radius: 1rem;
-  box-shadow: 0 6px 15px var(--card-shadow);
-  flex: 0 0 250px;
+  border: 2px solid var(--brand-blue);
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+  transition: transform 0.32s ease, box-shadow 0.32s ease;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  color: white;
   text-decoration: none;
-  transition: transform 0.4s, box-shadow 0.4s, background 0.3s, color 0.3s;
-}
-.card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 15px 35px rgba(2,0,138,0.4);
-}
-.card img {
-  width: 100%;
-  height: 140px;
-  object-fit: cover;
-  border-top-left-radius: 1rem;
-  border-top-right-radius: 1rem;
-}
-.card-content {
-  padding: 1rem;
-  flex-grow: 1;
-}
-.card-title {
-  font-weight: 700;
-  font-size: 1.2rem;
-  margin: 0 0 0.5rem 0;
-}
-.card-description {
-  font-size: 0.95rem;
-  color: #f0f0f0;
+  color: white;
+  min-width: 0;
+  max-width: var(--card-max-width);
+  max-height: var(--card-max-height);
 }
 
+/* Hover */
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(2,0,138,0.26), 0 0 18px rgba(0,224,255,0.06);
+  z-index: 3;
+}
+
+/* Image */
+.card img {
+  width: 100%;
+  height: var(--card-image-height);
+  object-fit: cover;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  display: block;
+}
+
+/* Content */
+.card-content {
+  padding: 0.8rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.card-title {
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.12;
+}
+
+.card-description {
+  font-size: 0.9rem;
+  color: white;
+  flex-grow: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+
+/* ------------------ Footer ------------------ */
 footer {
   background: var(--brand-blue);
   color: white;
   text-align: center;
-  padding: 1rem 0;
-  font-weight: 500;
-  transition: background 0.3s, color 0.3s;
+  padding: 0.9rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: inset 0 1px 5px rgba(0,0,0,0.18);
+  position: relative;
+  z-index: 2;
+  width: 100%;
 }
 
-/* Cursor Glow */
+/* Cursor glow */
 .cursor-glow {
   position: fixed;
   top: 0; left: 0;
-  width: 100px; height: 100px;
+  width: 110px; height: 110px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,224,255,0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0,224,255,0.22) 0%, transparent 70%);
   pointer-events: none;
   transform: translate(-50%, -50%);
   z-index: 1;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  main {
-    width: 90%;
+/* ------------------ Responsive tweaks ------------------ */
+
+/* Larger desktop – allow 3 columns with a comfortable card size */
+@media (min-width: 1100px) {
+  .cards-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--gap) * 1.05);
   }
+  /* widen a bit on big screens */
+  :root { --card-max-width: 380px; --card-max-height: 300px; --card-image-height: 130px; }
 }
 
-@media (max-width: 768px) {
-  nav ul {
-    display: none;
-    flex-direction: column;
-    background: var(--brand-blue);
-    position: absolute;
-    top: 60px; right: 10px;
-    padding: 1rem;
-    border-radius: 0.5rem;
+/* Tablet */
+@media (max-width: 992px) {
+  header { padding: 0.55rem 0.8rem; font-size: 1.05rem; }
+  .typing-text { font-size: 0.96rem; margin-left: 0.4rem; }
+  main { margin: 1rem auto; padding: 0 0.8rem; }
+  .cards-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--gap) * 0.95); }
+  :root { --card-max-width: 360px; --card-max-height: 280px; --card-image-height: 120px; }
+}
+
+/* Mobile: one card per row and compact */
+@media (max-width: 600px) {
+  header { flex-direction: column; align-items: center; text-align: center; padding: 0.6rem 0.5rem; }
+  .logo-container { flex-direction: column; gap: 6px; align-items: center; }
+  .logo-container img { height: 40px; }
+  .typing-text { font-size: 0.92rem; border-right: none; margin: 0; }
+  main { margin: 0.6rem auto; padding: 0 0.6rem; }
+  #services h2 { font-size: 1.18rem; text-align: center; padding-bottom: 0.45rem; }
+
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 0.4rem 0;
   }
-  nav.active ul {
-    display: flex;
-  }
-  .hamburger {
-    display: flex;
-  }
-  .hero-logo img {
-    width: 140px;
-  }
-}
 
-/* DARK THEME WITH WHITE BODY BACKGROUND */
-body.dark-theme {
-  background: white;
-  color: var(--text-light);
-}
-
-body.dark-theme header,
-body.dark-theme footer {
-  background: var(--brand-blue);
-  color: var(--text-light);
-}
-
-body.dark-theme section {
-  background: var(--brand-blue);
-  color: var(--text-light);
-}
-
-body.dark-theme section h2 {
-  color: var(--text-light);
-  border-bottom-color: var(--brand-accent);
-}
-
-body.dark-theme section p {
-  color: var(--text-light);
-}
-
-body.dark-theme .hero-logo .typing-text {
-  color: var(--text-light);
-  border-right: 2px solid var(--text-light);
-}
-
-body.dark-theme .card {
-  background: white;
-  color: var(--brand-blue);
-}
-
-body.dark-theme .card-title {
-  color: var(--brand-blue);
-}
-
-body.dark-theme .card-description {
-  color: var(--brand-blue);
-}
-
-body.dark-theme nav a {
-  color: var(--text-light);
-}
-
-body.dark-theme nav a:hover {
-  color: var(--brand-accent);
+  /* mobile card tweaks */
+  :root { --card-max-width: 100%; --card-max-height: 220px; --card-image-height: 100px; --card-min: 200px; }
+  .card { border-radius: 10px; }
+  .card-content { padding: 0.7rem; }
+  .card-title { font-size: 1rem; }
+  .card-description { font-size: 0.82rem; }
+  footer { font-size: 0.88rem; padding: 0.6rem 0; }
 }
 </style>
 </head>
 <body>
+
 <div class="cursor-glow"></div>
 
 <header>
   <div class="logo-container">
-    <img src="/abhitech-logo.png" alt="Logo" />
-    <span>Abhitech Energycon</span>
-  </div>
-  <nav>
-    <ul>
-      <li><a href="#about-us">About</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#team">Team</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-  
-  <!-- Replaced button with emoji for theme toggle -->
-  <div 
-    id="themeToggle" 
-    class="theme-toggle-emoji" 
-    role="button" 
-    aria-label="Toggle theme (Light/Dark)"
-    tabindex="0" 
-    data-tooltip="Toggle Light/Dark Theme"
-    title="Toggle Light/Dark Theme"
-  >☀️</div>
-  
-  <div class="hamburger" id="hamburger">
-    <div></div>
-    <div></div>
-    <div></div>
+    <img src="abhitech-logo.png" alt="Abhitech Logo" />
+    <span>AEL-Software Analytics and Services(SaaS)</span>
   </div>
 </header>
 
 <main>
-  <div class="hero-logo">
-    <img src="/abhitech-logo.png" alt="Abhitech Energycon Logo" />
-    <div class="typing-text" id="typing"></div>
-  </div>
+ <section id="services">
+   <h2>Our Offerings - <div class="typing-text" id="typing"></div></h2>
+  <div class="cards-container">
 
-  <section id="about-us">
-    <h2>About Us</h2>
-    <p>
-      Abhitech Energycon Limited is a pioneering company in energy solutions, dedicated to innovation and sustainability in the energy sector.
-      Our expertise ranges from advanced technologies to tailored energy products aimed at global impact.
-    </p>
-  </section>
-
-  <section id="services">
-    <h2>Our Services</h2>
-    <div class="carousel-wrapper">
-      <div class="cards-container">
-        <a class="card" href="https://abhitechservices.netlify.app/"><img src="/smartcoke.png" /><div class="card-content"><h3 class="card-title">SmartCoke</h3><p class="card-description">Predicts optimal coke blend efficiently.</p></div></a>
-        <a class="card" href="https://slagging-predictor-two.vercel.app/"><img src="/slaggingpredictor.png" /><div class="card-content"><h3 class="card-title">SlaggingPredictor</h3><p class="card-description">Simulates coal blends to reduce slagging.</p></div></a>
-        <a class="card" href="https://abhitechservices.netlify.app/"><img src="/erp.png" /><div class="card-content"><h3 class="card-title">ERP</h3><p class="card-description">Streamlined internal management system.</p></div></a>
-        <a class="card" href="https://abhistat.com/"><img src="/abhistat.png" /><div class="card-content"><h3 class="card-title">AbhiStat</h3><p class="card-description">Analytics platform for operational insights.</p></div></a>
-        <a class="card" href="https://mahagenco-ui.vercel.app/"><img src="/abhipact.png" /><div class="card-content"><h3 class="card-title">AbhiPact</h3><p class="card-description">Visualizes operational statistics effectively.</p></div></a>
-        <a class="card" href="https://abhitechservices.netlify.app/"><img src="/smartcoke.png" /><div class="card-content"><h3 class="card-title">SmartCoke</h3><p class="card-description">Predicts optimal coke blend efficiently.</p></div></a>
-        <a class="card" href="https://slagging-predictor-two.vercel.app/"><img src="/slaggingpredictor.png" /><div class="card-content"><h3 class="card-title">SlaggingPredictor</h3><p class="card-description">Simulates coal blends to reduce slagging.</p></div></a>
-        <a class="card" href="https://abhitechservices.netlify.app/"><img src="/erp.png" /><div class="card-content"><h3 class="card-title">ERP</h3><p class="card-description">Streamlined internal management system.</p></div></a>
-        <a class="card" href="https://abhistat.com/"><img src="/abhistat.png" /><div class="card-content"><h3 class="card-title">AbhiStat</h3><p class="card-description">Analytics platform for operational insights.</p></div></a>
-        <a class="card" href="https://mahagenco-ui.vercel.app//"><img src="/abhipact.png" /><div class="card-content"><h3 class="card-title">AbhiPact</h3><p class="card-description">Visualizes operational statistics effectively.</p></div></a>
+    <a class="card" href="https://mahagenco-ui.vercel.app/" target="_blank" rel="noopener">
+      <img src="/abhipact.png" alt="AbhiPact" />
+      <div class="card-content">
+        <h3 class="card-title">AbhiPact</h3>
+        <p class="card-description">Advanced analytics platform to analyze and visualize operational statistics.</p>
       </div>
-    </div>
-  </section>
-  <section id="team">
-    <h2>Our Team</h2>
-    <p>Meet the experts and leadership driving Abhitech Energycon forward.</p>
-  </section>
-  <section id="projects">
-    <h2>Our Projects</h2>
-    <p>Explore ongoing and completed projects showcasing our capabilities.</p>
-  </section>
-  <section id="contact">
-    <h2>Contact Us</h2>
-    <p>Email: <a href="mailto:info@abhitech.com">info@abhitech.com</a> | Phone: +91 1234567890</p>
-  </section>
+    </a>
+
+    <a class="card" href="https://abhistat.com/" target="_blank" rel="noopener">
+      <img src="/abhistat.png" alt="AbhiStat" />
+      <div class="card-content">
+        <h3 class="card-title">AbhiStat</h3>
+        <p class="card-description">Advanced analytics platform to analyze and visualize operational statistics.</p>
+      </div>
+    </a>
+
+    <a class="card" href="https://slagging-predictor-two.vercel.app/" target="_blank" rel="noopener">
+      <img src="/slaggingpredictor.png" alt="Combustion Analyzer" />
+      <div class="card-content">
+        <h3 class="card-title">Combustion Analyzer</h3>
+        <p class="card-description">AI simulates coal blends and predicts slagging to enhance process outcomes.</p>
+      </div>
+    </a>
+
+    <a class="card" href="https://slagging-predictor-two.vercel.app/" target="_blank" rel="noopener">
+      <img src="/erp.png" alt="ERP" />
+      <div class="card-content">
+        <h3 class="card-title">Abhitech Technical Services</h3>
+        <p class="card-description">Robust internal management system to streamline company operations efficiently.</p>
+      </div>
+    </a>
+
+    <a class="card" href="https://slagging-predictor-two.vercel.app/" target="_blank" rel="noopener">
+      <img src="/slaggingpredictor.png" alt="Block Estimator" />
+      <div class="card-content">
+        <h3 class="card-title">Block Estimator</h3>
+        <p class="card-description">AI simulates coal blends and predicts slagging to enhance process outcomes.</p>
+      </div>
+    </a>
+
+    <a class="card" href="https://slagging-predictor-two.vercel.app/" target="_blank" rel="noopener">
+      <img src="/smartcoke.png" alt="SmartCoke" />
+      <div class="card-content">
+        <h3 class="card-title">SmartCoke</h3>
+        <p class="card-description">AI model predicts coke blend for optimal efficiency and sustainability in coal processing.</p>
+      </div>
+    </a>
+
+  </div>
+</section>
 </main>
 
 <footer>
@@ -402,70 +340,55 @@ body.dark-theme nav a:hover {
 </footer>
 
 <script>
-// Cursor Glow
-const cursor = document.querySelector(".cursor-glow");
-document.addEventListener("mousemove", e => {
-  cursor.style.top = e.clientY + "px";
-  cursor.style.left = e.clientX + "px";
+/* Cursor glow follow */
+const cursor = document.querySelector('.cursor-glow');
+document.addEventListener('mousemove', e => {
+  cursor.style.top = e.clientY + 'px';
+  cursor.style.left = e.clientX + 'px';
 });
 
-// Typing Effect
-const typingText = document.getElementById("typing");
-const words = ["Innovation", "Energy", "Sustainability"];
-let wordIndex = 0, charIndex = 0, isDeleting = false;
+/* Typing effect (unchanged behavior) */
+(function(){
+  const el = document.getElementById('typing');
+  const words = ["Innovative,", "Energy,", "Sustainable,", "Customized"];
+  const letterDelay = 60;
+  const betweenWordsDelay = 220;
+  const afterAllDelay = 1000;
+  let wordIndex = 0;
+  let letterIndex = 0;
+  let completed = [];
 
-function typeEffect() {
-  const currentWord = words[wordIndex];
-  typingText.textContent = currentWord.substring(0,charIndex);
-  if(!isDeleting && charIndex < currentWord.length) {
-    charIndex++;
-    setTimeout(typeEffect,150);
+  function typeLetter(){
+    const current = words[wordIndex];
+    const prefix = completed.length ? completed.join(' ') + ' ' : '';
+    const partial = current.slice(0, letterIndex + 1);
+    el.textContent = prefix + partial;
+
+    letterIndex++;
+    if(letterIndex < current.length){
+      setTimeout(typeLetter, letterDelay);
+    } else {
+      completed.push(current);
+      setTimeout(() => {
+        wordIndex++;
+        letterIndex = 0;
+        if(wordIndex < words.length){
+          setTimeout(typeLetter, betweenWordsDelay);
+        } else {
+          setTimeout(() => {
+            el.textContent = '';
+            completed = [];
+            wordIndex = 0;
+            letterIndex = 0;
+            setTimeout(typeLetter, 300);
+          }, afterAllDelay);
+        }
+      }, betweenWordsDelay);
+    }
   }
-  else if(isDeleting && charIndex > 0) {
-    charIndex--;
-    setTimeout(typeEffect,100);
-  }
-  else {
-    isDeleting = !isDeleting;
-    if(!isDeleting) wordIndex = (wordIndex+1) % words.length;
-    setTimeout(typeEffect,1000);
-  }
-}
-typeEffect();
 
-// Hamburger menu toggle
-const hamburger = document.getElementById("hamburger");
-const nav = document.querySelector("header nav");
-hamburger.addEventListener("click", () => {
-  nav.classList.toggle("active");
-});
-
-// Theme toggle emoji handler
-const themeToggle = document.getElementById("themeToggle");
-const lightEmoji = "💧";
-const darkEmoji = "⚡";
-
-themeToggle.textContent = lightEmoji;
-
-function updateEmoji() {
-  if(document.body.classList.contains("dark-theme")) {
-    themeToggle.textContent = darkEmoji;
-  } else {
-    themeToggle.textContent = lightEmoji;
-  }
-}
-
-themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("dark-theme");
-  updateEmoji();
-});
-
-themeToggle.addEventListener("keypress", (e) => {
-  if(e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    themeToggle.click();
-  }
-});
+  setTimeout(typeLetter, 300);
+})();
 </script>
 
 </body>
